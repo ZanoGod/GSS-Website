@@ -16,37 +16,64 @@
     if (!btn) return;
 
     // find fields (guard for missing elements)
-    const carEl = document.getElementById('carSelect');
-    const pickupLocEl = document.getElementById('pickupLocation');
-    const dropoffLocEl = document.getElementById('dropoffLocation');
-    const pickupDateEl = document.getElementById('pickupDate');
-    const pickupTimeEl = document.getElementById('pickupTime');
-    const dropoffDateEl = document.getElementById('dropoffDate');
-    const dropoffTimeEl = document.getElementById('dropoffTime');
+    // const carEl = document.getElementById('carSelect');
+    // const pickupLocEl = document.getElementById('pickupLocation');
+    // const dropoffLocEl = document.getElementById('dropoffLocation');
+    // const pickupDateEl = document.getElementById('pickupDate');
+    // const pickupTimeEl = document.getElementById('pickupTime');
+    // const dropoffDateEl = document.getElementById('dropoffDate');
+    // const dropoffTimeEl = document.getElementById('dropoffTime');
+
+    // if (!carEl || !pickupLocEl || !dropoffLocEl || !pickupDateEl || !dropoffDateEl) {
+    //   alert('Reservation form fields are missing. Please reload the page.');
+    //   focus();
+    //   return;
+    // }
+    // if (!pickupDateEl.value) {
+    //   alert('Please choose a pick-up date.');
+    //   pickupDateEl.focus();
+    //   return; 
+    // }
+
+    // // Simple validation: require car and pickup date (adjust as needed)
+    // if (!carEl.value) {
+    //   alert('Please select a car type.');
+    //   carEl.focus();
+    //   return;
+    // }
+    // if (!dropoffDateEl.value) {
+    //   alert('Please choose a drop-off date.');
+    //   dropoffDateEl.focus();
+    //   return;
+    // }
+
+      const form = btn.closest('form');
+    if (!form) return;
+
+    const carEl = form.querySelector('#carSelect');
+    const pickupLocEl = form.querySelector('#pickupLocation');
+    const dropoffLocEl = form.querySelector('#dropoffLocation');
+    const pickupDateEl = form.querySelector('#pickupDate');
+    const pickupTimeEl = form.querySelector('#pickupTime');
+    const dropoffDateEl = form.querySelector('#dropoffDate');
+    const dropoffTimeEl = form.querySelector('#dropoffTime');
 
     if (!carEl || !pickupLocEl || !dropoffLocEl || !pickupDateEl || !dropoffDateEl) {
       alert('Reservation form fields are missing. Please reload the page.');
       return;
     }
 
-    // Simple validation: require car and pickup date (adjust as needed)
     if (!carEl.value) {
       alert('Please select a car type.');
       carEl.focus();
       return;
     }
+
     if (!pickupDateEl.value) {
       alert('Please choose a pick-up date.');
       pickupDateEl.focus();
       return;
     }
-    if (!dropoffDateEl.value) {
-      alert('Please choose a drop-off date.');
-      dropoffDateEl.focus();
-      return;
-    }
-
-  
 
 
     const car = carEl.value || '—';
